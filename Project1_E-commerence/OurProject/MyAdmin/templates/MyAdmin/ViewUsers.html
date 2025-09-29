@@ -1,0 +1,331 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block title %}AdminDashboard{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/AdminDashboard.css' %}?v={% now 'U' %}">
+{% endblock %}
+{% block content %}
+
+
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <div id="sidebar" class="transition-all duration-300 bg-white w-64 border-r border-gray-200 flex flex-col">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+            <div class="flex items-center space-x-2">
+                <i data-feather="shopping-bag" class="text-primary w-6 h-6"></i>
+                <span class="text-xl font-bold text-gray-800">Emptor</span>
+            </div>
+            <button id="toggle-sidebar" class="text-gray-500 hover:text-gray-700">
+                <i data-feather="chevron-left" class="w-5 h-5"></i>
+            </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto py-4">
+            <nav>
+                <div class="px-4 mb-6">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Main</p>
+                </div>
+                <ul>
+                    <li>
+                        <a href="{% url 'AdminDashboard' %}" class="flex items-center px-4 py-3 text-primary bg-primary bg-opacity-10 border-r-4 border-primary">
+                            <i data-feather="home" class="w-5 h-5"></i>
+                            <span class="nav-text ml-3 font-medium">Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="px-4 mt-8 mb-6">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Management</p>
+                </div>
+                <ul>
+                    <!-- User Management -->
+                    <li class="group">
+                        <div class="flex items-center justify-between px-4 py-3 text-gray-600 hover:text-primary cursor-pointer">
+                            <div class="flex items-center">
+                                <i data-feather="users" class="w-5 h-5"></i>
+                                <span class="nav-text ml-3 font-medium">User Management</span>
+                            </div>
+                            <i data-feather="chevron-down" class="w-4 h-4 transform group-hover:rotate-180 transition-transform"></i>
+                        </div>
+                        <ul class="submenu pl-11 hidden group-hover:block">
+                            <li><a href="{% url 'view_users' %}" class="block px-4 py-2 text-sm text-gray-600 hover:text-primary">View Users</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Product Management -->
+                    <li class="group">
+                        <div class="flex items-center justify-between px-4 py-3 text-gray-600 hover:text-primary cursor-pointer">
+                            <div class="flex items-center">
+                                <i data-feather="package" class="w-5 h-5"></i>
+                                <span class="nav-text ml-3 font-medium">Product Management</span>
+                            </div>
+                            <i data-feather="chevron-down" class="w-4 h-4 transform group-hover:rotate-180 transition-transform"></i>
+                        </div>
+                        <ul class="submenu pl-11 hidden group-hover:block">
+                            <li><a href="{% url 'view_products' %}" class="block px-4 py-2 text-sm text-gray-600 hover:text-primary">View Products</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Order Management -->
+                    <li class="group">
+                        <div class="flex items-center justify-between px-4 py-3 text-gray-600 hover:text-primary cursor-pointer">
+                            <div class="flex items-center">
+                                <i data-feather="shopping-cart" class="w-5 h-5"></i>
+                                <span class="nav-text ml-3 font-medium">Order Management</span>
+                            </div>
+                            <i data-feather="chevron-down" class="w-4 h-4 transform group-hover:rotate-180 transition-transform"></i>
+                        </div>
+                        <ul class="submenu pl-11 hidden group-hover:block">
+                            <li><a href="{% url 'view_ordersA' %}" class="block px-4 py-2 text-sm text-gray-600 hover:text-primary">View Orders</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 overflow-auto">
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="mobile-menu-button" class="md:hidden text-gray-500 mr-4">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                   <h1> <span class="text-xl font-bold text-gray-800">Users</span></h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="current-time" class="hidden md:block text-sm font-medium text-gray-700"></div>
+                     <div class="relative">
+                        <button id="notification-bell" class="p-1 rounded-full text-gray-400 hover:text-gray-500 relative">
+                        <i data-feather="bell" class="h-6 w-6"></i>
+                        <!-- Badge -->
+                        <span id="notification-badge"
+                            data-count="{{ notifications|length }}"
+                            class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs px-1.5 py-0.5 rounded-full">
+                        </span>
+                        </button>
+                        <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg z-50">
+                            <div class="p-4 border-b font-semibold">Notifications</div>
+                            <ul class="max-h-64 overflow-y-auto">
+                                {% for notif in notifications %}
+                                    <li class="p-3 border-b flex justify-between items-center">
+                                        <div>
+                                            <p class="font-medium">{{ notif.title }}</p>
+                                            <p class="text-sm text-gray-600">{{ notif.message }}</p>
+                                        </div>
+                                            <form method="POST" action="{% url 'delete_notification' notif.id %}">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="text-red-500 hover:text-red-700">✕</button>
+                                            </form>
+                                    </li>
+                                {% empty %}
+                                    <li class="p-3 text-gray-500 text-sm">No notifications</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                                            </div>
+                    <div class="relative">
+                        <button id="user-menu-button" class="flex items-center space-x-2 focus:outline-none px-4 py-2 ">
+                            <img class="h-8 w-8 rounded-full" src="{{user.photo.url }}" alt="User profile">
+                            <span class="hidden md:block text-sm font-medium text-gray-700">{{ user.first_name }}</span>
+                            <i data-feather="chevron-down" class="hidden md:block w-4 h-4 text-gray-500"></i>
+                        </button>
+                        <div id="user-menu" class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg py-1 z-20">
+                            <a href="{% url 'AdminLogout' %}" class="inline-block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sign out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Content Area -->
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800">User Management</h2>
+            </div>
+
+        <!-- users table -->
+        <div class="divide-y divide-gray-200">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">First Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Phone</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for user in users %}
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0 h-10 w-10">
+                                            <img class="h-10 w-10 rounded-full" src="{{ user.photo.url }}" alt="">
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">{{ user.first_name }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900 ">{{ user.last_name }}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900">{{ user.email }}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{user.phone}}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">{{ user.role }}</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button class="text-primary hover:text-indigo-900 mr-3 edit-user-btn"
+                                        data-id="{{ user.id }}"
+                                        data-first-name="{{ user.first_name }}"
+                                        data-last-name="{{ user.last_name }}"
+                                        data-email="{{ user.email }}"
+                                        data-phone="{{ user.phone }}"
+                                        data-role="{{ user.role }}">
+                                        Edit
+                                    </button>
+                                     <button class="text-blue-600 hover:text-blue-900 mr-3 notify-user-btn"
+                                        data-id="{{ user.id }}"
+                                        data-name="{{ user.first_name }} {{ user.last_name }}">
+                                        Notify
+                                    </button>
+                                    <button class="text-red-600 hover:text-red-900"><a href="{% url 'delete_user' user.id %}">Delete</a></button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+
+        <!-- Add New User Button -->
+        
+        <div class="px-6 py-4 border-t border-gray-200">
+        <button class="text-primary text-sm font-medium" id="add-user-btn">Add New User</button>
+        </div>
+
+        <!-- Hidden Form For Add user-->
+        <div id="add-user-form" class="hidden px-6 py-4 border-t border-gray-200 bg-gray-50">
+    <form method="POST" enctype="multipart/form-data" action="{% url 'add_user' %}" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium text-gray-700">First Name</label>
+            <input type="text" name="first_name" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Last Name</label>
+            <input type="text" name="last_name" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Email</label>
+            <input type="email" name="email" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Password</label>
+            <input type="password" name="password" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Phone</label>
+            <input type="tel" name="phone" class="w-full border rounded p-2">
+        </div>
+        <div class="col-span-2">
+                <label class="block text-sm">Role</label>
+                <select name="role" class="w-full border px-2 py-1 rounded">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Photo</label>
+            <input type="file" name="photo" accept="image/*" class="w-full border rounded p-2">
+        </div>
+        <div class="flex space-x-2">
+            <button type="submit" class="bg-primary text-white px-4 py-2 rounded">Save</button>
+            <button type="button" id="cancel-btn" class="bg-gray-300 px-4 py-2 rounded">Cancel</button>
+        </div>
+    </form>
+        </div>
+<!-- hidden Form For Edit user -->
+        <div id="edit-user-form" class="hidden mt-6 bg-white p-6 rounded-lg shadow-md">
+            
+    <h3 class="text-lg font-semibold mb-4">Edit User</h3>
+    <form id="update-user-form" method="post" action="{% url 'update_user' user.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium">First Name</label>
+                <input type="text" id="edit-first-name" name="first_name" class="w-full border rounded p-2">
+            </div>
+            <div>
+                <label class="block text-sm font-medium">Last Name</label>
+                <input type="text" id="edit-last-name" name="last_name" class="w-full border rounded p-2">
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Email</label>
+            <input type="email" id="edit-email" name="email" class="w-full border rounded p-2">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Phone</label>
+            <input type="text" id="edit-phone" name="phone" class="w-full border rounded p-2">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Role</label>
+            <select id="edit-role" name="role" class="w-full border rounded p-2">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium">Photo</label>
+            <input type="file" id="edit-photo" name="photo" class="w-full border rounded p-2">
+        </div>
+
+        <div class="mt-4 flex justify-end space-x-3">
+            <button type="button" id="cancel-edit-btn" class="px-4 py-2 border rounded text-gray-700">Cancel</button>
+            <button type="submit" class="px-4 py-2 bg-primary text-white rounded">Save</button>
+        </div>
+    </form>
+        </div>
+        
+        <!-- Hidden Form For Send Notification -->
+<div id="send-notification-form" class="hidden mt-6 bg-white p-6 rounded-lg shadow-md">
+    <h3 class="text-lg font-semibold mb-4">Send Notification</h3>
+    <form id="notification-form" method="post" action="{% url 'send_notification' %}">
+        {% csrf_token %}
+        <!-- Hidden user_id will be filled from button click -->
+        <input type="hidden" id="notify-user-id" name="user_id">
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium">Title</label>
+            <input type="text" name="title" class="w-full border rounded p-2" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium">Message</label>
+            <textarea name="message" class="w-full border rounded p-2" rows="4" required></textarea>
+        </div>
+
+        <div class="mt-4 flex justify-end space-x-3">
+            <button type="button" id="cancel-notification-btn" class="px-4 py-2 border rounded text-gray-700">Cancel</button>
+            <button type="submit" class="px-4 py-2 bg-primary text-white rounded">Send</button>
+        </div>
+    </form>
+</div>
+    </div>
+</div>
+        
+
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block title %}Register{% endblock %}
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/BodyForLogin_Register.css' %}?v={% now 'U' %}">{% endblock %}
+{% block content %}
+<!-- header -->
+        <header class="header3" id="header3">
+            <nav>
+                <a href="" class="Logo3">Emptor</a>
+                <!-- <div class="nav-links" id="navLinks">  
+                    <ul>
+                        <li><a href="index.html" class="Navs3">Home</a></li>
+                        <li><a href="Packages.html" class="Navs3">Packages </a></li>
+                        <li><a href="travel.html" class="Navs3">Countries</a></li>
+                        <li><a href="Profile.html" class="Navs3"><i class="ri-user-fill"></i></a></li>
+                        <li><a href="Login.html" class="Navs3"><i class="ri-login-box-line"></i></a></li>
+                    </ul>
+                </div> -->
+            </nav>
+        </header> 
+
+<!-- form -->
+        <div class="form-back">
+        <div class="login-form">
+            <div class="form-box login">
+                <h2>Register</h2>
+                <form  method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="input-box">
+                        <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+                        <input type="email" required id="email" name="email">
+                        <label class="labelE">Email</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" required id="first_name" name="first_name">
+                        <label class="label2">First Name</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" required id="last_name" name="last_name">
+                        <label class="label2">Last Name</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" required id="Pass" name="password">
+                        <label class="label2">password</label>
+                    </div>
+
+                    <div>
+                        <div class="input-box">
+                            <span class="icon"><i class="fa-solid fa-phone"></i></span>
+                            <input type="text" required id="phone" name="phone">
+                            <label class="labelE">Phone</label>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-box">
+                            <span class="icon"><i class="fa-solid fa-image"></i></span>
+                            <input type="file" id="photo" name="photo" accept="image/*">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" id="btn">Register</button>
+                    <div class="login-register">
+                        <p>Already have an account?<a href="{% url 'login' %}">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+
+
+<!-- footer -->
+
+        <!-- <footer class="footer3" id="footer3">
+            <div class="container3">
+                <div class="row3">
+                    <div class="footer3-col">
+                        <h4>Our Website</h4>
+                            <ul>
+                                <li><a href="#">About us</a></li>
+                                
+                            </ul>
+                    </div>
+
+                    <div class="footer3-col">
+                        <h4>Get Help</h4>
+                            <ul>
+                                <li><a href="#">FAQ</a></li>
+                                <li><a href="#">Contact Us</a></li>
+                                
+                            </ul>
+                    </div>
+
+                    <div class="footer3-col">
+                        <h4>Online Booking</h4>
+                            <ul>
+                                <li><a href="#">Categories</a></li>
+                            </ul>
+                    </div>
+
+                    <div class="footer3-col">
+                        <h4>Follow US</h4>
+                        <div class="social-links">
+                                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="#"><i class="ri-instagram-fill"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="copyrights3">
+                <p>All Copyrights reserved &#169</p>
+                </div>
+            </div>
+        
+        </footer> -->
+
+ 
+
+{% endblock %}

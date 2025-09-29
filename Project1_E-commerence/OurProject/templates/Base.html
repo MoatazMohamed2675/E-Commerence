@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Base-parent{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/Header.css' %}?v={% now 'U' %}">
+    <link rel="stylesheet" href="{% static 'css/Footer.css' %}?v={% now 'U' %}">
+    <link rel="stylesheet" href="{% static 'css/Form.css' %}?v={% now 'U' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/AdminDashboard.css' %}?v={% now 'U' %}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      feather.replace();
+    });
+</script>
+<script src="{% static 'js/ScriptForNotificationDrop.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForSendNotification.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForAddProduct.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForProductFilter.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForMenu.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForTime_SideBar.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForEditProfileForm.js' %}?v={% now 'U' %}"></script>
+<script src="{% static 'js/ScriptForOrderStatusEdit.js' %}?v={% now 'U' %}"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="{% static 'js/ScriptforAdduser.js' %}?v={% now 'U' %}"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+    {% if messages %}
+<div id="toast-container" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50">
+    {% for message in messages %}
+        <div class="px-6 py-3 mb-2 rounded shadow-lg text-white text-sm font-medium
+            {% if message.tags == 'success' %} bg-green-500 
+            {% elif message.tags == 'error' %} bg-red-500 
+            {% else %} bg-gray-700 {% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+   {% block content %}
+        Content
+   {% endblock %}
+
+</body>
+<script src="https://unpkg.com/feather-icons"></script>
+<script src="{% static 'js/ScriptforAdduser.js' %}?v={% now 'U' %}"></script>
+</html>

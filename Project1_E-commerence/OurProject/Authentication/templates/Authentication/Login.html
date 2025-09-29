@@ -1,0 +1,58 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block title %}Login Page{% endblock %}
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/BodyForLogin_Register.css' %}?v={% now 'U' %}">{% endblock %}
+{% block content %}
+<!-- header -->
+        <header class="header3" id="header3">
+            <nav>
+                <a href="" class="Logo3">Emptor</a>
+                <!-- <div class="nav-links" id="navLinks">  
+                    <ul>
+                        <li><a href="index.html" class="Navs3">Home</a></li>
+                        <li><a href="Packages.html" class="Navs3">Packages </a></li>
+                        <li><a href="travel.html" class="Navs3">Countries</a></li>
+                        <li><a href="Profile.html" class="Navs3"><i class="ri-user-fill"></i></a></li>
+                        <li><a href="Login.html" class="Navs3"><i class="ri-login-box-line"></i></a></li>
+                    </ul>
+                </div> -->
+            </nav>
+        </header> 
+
+<!-- form -->
+        <div class="form-back">
+        <div class="login-form">
+            <div class="form-box login">
+                <h2>Login</h2>
+                <form  method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    <div class="input-box">
+                        <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+                        <input type="email" required id="email" name="email">
+                        <label class="label2">Email</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" required id="Pass" name="password">
+                        <label class="label2">password</label>
+                    </div>
+                    <div class="remember-forgot">
+                        <label><input type="checkbox">
+                        Remember me</label>
+                        <a href="#">Forget password?</a>
+                    </div>
+                    <button type="submit" class="btn" id="btn">Login</button>
+                    <div class="login-register">
+                        <p>Don't have an account?<a href="{% url 'register' %}">Register</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+
+
+<!-- footer -->
+
+
+
+{% endblock %}

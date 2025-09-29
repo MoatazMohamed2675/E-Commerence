@@ -1,0 +1,19 @@
+ *{
+    margin: 0;
+    box-sizing: border-box;
+    padding:0;
+    font-family: "playfair display";
+    font-style: italic;
+    scroll-behavior:smooth;
+}  
+
+ body{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 110vh;
+    background-image: url("../imgs/LoginBack.webp");
+    background-size: cover;
+    background-position: center; 
+    flex-direction: column; 
+}

@@ -1,0 +1,101 @@
+.footer3{
+    background-color: #24262b;
+    padding: 60px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+  .footer3 .container3{
+    max-width: 1170px;
+    margin: auto;
+    position: relative;
+}
+  .footer3 .row3{
+    display: flex;
+    flex-wrap: wrap;
+}
+  .footer3 ul{
+    padding-left: 0;
+    list-style: none;
+}
+  .footer3 .footer3-col{
+    width: 22%;
+    padding: 0 15px;
+}
+  .footer3 .footer3-col h4{
+    font-size: 18px;
+    color: #ffffff;
+    text-transform: capitalize;
+    margin-bottom: 35px;
+    font-weight: 500;
+    position: relative;
+}
+  .footer3-col h4::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom:-10px ;
+    background-color: #e91e63;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+}
+  .footer3-col ul li:not(:last-child){
+    margin-bottom: 10px;
+} 
+  .footer3-col ul li a{
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 300;
+    color: #bbbbbb;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+  .footer3-col ul li a:hover{
+    color:#ffffff ;
+    padding-left: 8px;
+}
+
+  .footer3-col .social-links a{
+    text-decoration: none;
+    display: inline-block;
+    height: 40px;
+    width: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 0 10px 10px 0;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: all 0.5s ease;
+}
+  .footer3-col .social-links a:hover{
+    color: #24262b;
+    background-color: #ffffff
+}
+
+/* footer responsive part  */
+
+@media(max-width:767px){
+      .footer3-col{
+        width: 50%;
+        margin-bottom: 30px;
+    }
+}
+@media(max-width:574px){
+      .footer3-col{
+        width: 100%;
+        margin-bottom: 30px;
+    }
+}
+  .copyrights3{
+    text-align: center;
+    font-family: "playfair display";
+    font-style: italic;
+    color: #ffffff;
+    margin-top: 20px;
+    font-size: 25px;
+}
